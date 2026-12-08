@@ -260,9 +260,38 @@
       .hero-inner>*{animation:none;opacity:1;transform:none}
       .coord-chip .ping{animation:none}
     }
+    /* 功能影片（#13） */
+    .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media(max-width:760px){.demo-grid{grid-template-columns:1fr}}
+    .demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .demo video{display:block;width:100%;aspect-ratio:16/9;background:#0a0f1d;object-fit:cover}
+    .demo .t{padding:14px 16px 16px}
+    .demo h3{font-size:1rem;margin-bottom:4px}
+    .demo p{color:var(--ink-2);font-size:.88rem;line-height:1.6}
+    .demo .pro-chip{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:var(--brand);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+    /* QBaoLife 來客橫幅（#12） */
+    .utm-bar{background:#0f766e;color:#fff;text-align:center;font-size:.92rem;padding:10px 44px;position:relative}
+    .utm-bar button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.85;padding:4px 6px}
   </style>
 </head>
 <body>
+
+  <div class="utm-bar" id="utm-bar" hidden>免費版每天 3 次，00:00 自動回滿。<button type="button" aria-label="關閉">×</button></div>
+  <script>
+    (function () {
+      var bar = document.getElementById('utm-bar');
+      var KEY = 'tg_utm_bar_closed';
+      var closed = false;
+      try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      var src = '';
+      try { src = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase(); } catch (e) {}
+      if (src === 'qbaolife' && !closed) bar.hidden = false;
+      bar.querySelector('button').addEventListener('click', function () {
+        bar.hidden = true;
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      });
+    })();
+  </script>
 
   <!-- ============== HEADER / HERO ============== -->
   <header>
@@ -274,9 +303,9 @@
       <div class="hero-text">
         <div class="brand"><span class="pin"></span>TraceGo<span class="logo-zh">足跡</span></div>
         <div class="coord-chip"><span class="ping"></span>即時定位模擬 · 25.0330° N · 121.5654° E</div>
-        <h1>精準模擬你的 iPhone 定位</h1>
+        <h1>每天都能用的 iPhone 定位工具</h1>
         <p class="subtitle">
-          Windows 上的專業級 iOS GPS 定位模擬桌面工具。原生支援 iOS 17 / 18 / 26，無需越獄、無需修改系統。
+          免費版每天 3 次，00:00 自動回滿。
         </p>
         <div class="badges">
           <span class="badge">🍎 iOS 17 / 18 / 26</span>
@@ -349,7 +378,7 @@
       <div class="feature">
         <div class="feature-icon">📍</div>
         <h3>原生 iOS 支援</h3>
-        <p>透過 Apple 官方開發者協定運作，完美支援 iOS 17 / 18 / 26 等最新版本，新系統推出後持續更新。</p>
+        <p>透過 Apple 官方開發者協定運作，完美支援 iOS 17 / 18 / 26 等最新版本，新系統推出後持續更新。 <a href="/fake-gps-iphone">設定教學 →</a></p>
       </div>
       <div class="feature">
         <div class="feature-icon">📡</div>
@@ -368,6 +397,43 @@
       </div>
     </div>
   </section>
+
+  <!-- ============== 功能影片（捲到才載入） ============== -->
+  <section class="container" id="demo-videos">
+    <h2>看實際操作</h2>
+    <div class="demo-grid">
+      <div class="demo">
+        <video data-src="/static/demo/route.mp4" poster="/static/demo/route.jpg" muted loop playsinline preload="none" aria-label="路線自動巡航示範"></video>
+        <div class="t"><h3>路線自動巡航<span class="pro-chip">Pro</span></h3><p>畫一條路線，自動沿線移動，免動手。</p></div>
+      </div>
+      <div class="demo">
+        <video data-src="/static/demo/speed.mp4" poster="/static/demo/speed.jpg" muted loop playsinline preload="none" aria-label="自由調速示範"></video>
+        <div class="t"><h3>自由調速<span class="pro-chip">Pro</span></h3><p>1–200 km/h 隨你調，免費版固定 60。</p></div>
+      </div>
+      <div class="demo">
+        <video data-src="/static/demo/wasd.mp4" poster="/static/demo/wasd.jpg" muted loop playsinline preload="none" aria-label="鍵盤即時操控示範"></video>
+        <div class="t"><h3>鍵盤即時操控</h3><p>按 WASD／方向鍵即時移動，免費版也能用。</p></div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var vids = document.querySelectorAll('#demo-videos video[data-src]');
+      function load(v) {
+        if (v.src) return;
+        v.src = v.getAttribute('data-src');
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});  // 自動播放被擋就停在靜態圖
+      }
+      if (!('IntersectionObserver' in window)) { vids.forEach(load); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '200px 0px' });
+      vids.forEach(function (v) { io.observe(v); });
+    })();
+  </script>
 
   <!-- ============== USE CASES ============== -->
   <section class="container">
