@@ -269,29 +269,9 @@
     .demo h3{font-size:1rem;margin-bottom:4px}
     .demo p{color:var(--ink-2);font-size:.88rem;line-height:1.6}
     .demo .pro-chip{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:var(--brand);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
-    /* QBaoLife 來客橫幅（#12） */
-    .utm-bar{background:#0f766e;color:#fff;text-align:center;font-size:.92rem;padding:10px 44px;position:relative}
-    .utm-bar button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.85;padding:4px 6px}
   </style>
 </head>
 <body>
-
-  <div class="utm-bar" id="utm-bar" hidden>免費版每天 3 次，00:00 自動回滿。<button type="button" aria-label="關閉">×</button></div>
-  <script>
-    (function () {
-      var bar = document.getElementById('utm-bar');
-      var KEY = 'tg_utm_bar_closed';
-      var closed = false;
-      try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
-      var src = '';
-      try { src = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase(); } catch (e) {}
-      if (src === 'qbaolife' && !closed) bar.hidden = false;
-      bar.querySelector('button').addEventListener('click', function () {
-        bar.hidden = true;
-        try { localStorage.setItem(KEY, '1'); } catch (e) {}
-      });
-    })();
-  </script>
 
   <!-- ============== HEADER / HERO ============== -->
   <header>
